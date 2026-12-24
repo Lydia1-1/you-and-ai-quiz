@@ -1,0 +1,13 @@
+{
+  "name": "you-and-ai-model",
+  "private": true,
+  "type": "module",
+  "description": "Scoring, types, follow-ups and prompts for the You & AI questionnaire. Pure ESM, zero dependencies. Import index.ts.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node tools/flow-test.mjs && node tools/calibrate.mjs",
+    "simulate": "tsc -p tsconfig.json && node tools/distribution.mjs && node tools/robustness.mjs",
+    "export": "tsc -p tsconfig.json && node tools/export-json.mjs ../scoring.json"
+  }
+}
+
