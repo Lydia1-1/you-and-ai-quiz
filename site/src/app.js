@@ -316,18 +316,16 @@ document.addEventListener('keydown', (e) => {
 // ---------- bridge ----------
 function renderBridge() {
   tint('lilac', 'mint');
-  const status = h('p', { 'aria-live': 'polite' }, 'Saving your class answers…');
-  const finishBtn = h('button', { class: 'btn primary big', type: 'button', disabled: true, 'data-autofocus': true, onclick: () => { state.phase = 'classdone'; render(); } }, 'Finish for class');
-  const saveClass = () => { status.textContent = 'Saving your class answers…'; recordResponse(state).then((ok) => { status.textContent = ok ? 'Your choices have been added to the class results.' : 'Could not save your answers. Please check your connection and try again.'; finishBtn.disabled = !ok; }); };
+  const status = h('p', { 'aria-live': 'polite' }, 'Saving your answers…');
+  const saveClass = () => { status.textContent = 'Saving your answers…'; recordResponse(state).then((ok) => { status.textContent = ok ? 'Your choices have been added to the results.' : 'Could not save your answers. Please check your connection and try again.'; }); };
   saveClass();
   const qs = questions();
   mount(false, h('section', { class: 'moment' },
     art(orbArt('happy')),
-    h('h2', null, 'You finished the class questions!'),
+    h('h2', null, 'You finished the first seven questions!'),
     status,
     h('div', { class: 'actions' },
-      finishBtn,
-      h('button', { class: 'btn ghost', type: 'button', onclick: () => { state.phase = 'followup'; state.current = null; startRound(1); } }, 'Continue with AI →'),
+      h('button', { class: 'btn primary big', type: 'button', 'data-autofocus': true, onclick: () => { state.phase = 'followup'; state.current = null; startRound(1); } }, 'Continue with AI →'),
       h('button', { class: 'btn ghost', type: 'button', onclick: saveClass }, 'Retry save'),
       h('button', { class: 'btn ghost', type: 'button', onclick: () => { state.phase = 'core'; state.coreIndex = qs.length - 1; render(); } }, h('span', { 'aria-hidden': 'true' }, '←'), ' Back'),
     ),
