@@ -11,11 +11,9 @@ page = page.replace('</head>', `<style>
   :root { color-scheme: light; }
   .options { counter-reset: answer; }
   .options .opt::before { counter-increment: answer; content: counter(answer, upper-alpha); flex: 0 0 1.8rem; display: grid; place-items: center; align-self: center; height: 1.8rem; border-radius: 50%; background: var(--o); color: var(--ink); font-weight: 800; font-size: .9rem; }
-  .classroom-notice { max-width: 60rem; margin: 1rem auto 0; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); color: var(--ink-2); font: 600 .9rem/1.4 Nunito, sans-serif; text-align: center; }
   .home-link { border: 1px solid var(--line); border-radius: 999px; padding: .45rem .8rem; background: var(--glass); color: var(--ink); font: 700 .9rem Nunito, sans-serif; cursor: pointer; white-space: nowrap; }
   .home-link:hover { background: var(--card); }
 </style></head>`);
-page = page.replace('<body>', '<body><div class="classroom-notice">Classroom version: your choices and relationship type are saved without your name for a class summary. Written answers are not saved.</div>');
 const model = (await readFile(file('source/model.mjs'), 'utf8')).replace(/export\s*\{[\s\S]*?\};\s*$/, '');
 const handler = await readFile(file('worker/handler.js'), 'utf8');
 if (/\bexport\s*\{/.test(model)) throw new Error('Model export block was not removed');
